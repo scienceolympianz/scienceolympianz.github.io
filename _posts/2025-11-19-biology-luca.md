@@ -3,7 +3,7 @@ layout: alumni
 title: Luca (Ngai Te Rangi) Ririnui
 image: /assets/posts/luca.jpeg
 subject: Biology
-featured: true
+date: 2025-11-19 09:00:00
 ---
 
 In 2024, I attended the 35th International Biology Olympiad in Astana, Kazakhstan. As one of 286 students from 74 countries, I participated in a rich programme of science, culture, and connection. I had the opportunity to participate in four incredibly challenging and diverse practical biology labs in bioinformatics, molecular biology, biochemistry, and animal anatomy/physiology. We were privileged to take part in these labs in the grandiose Nazarbayev University, Kazakhstan’s leading academic institution. For me, this was an invaluable exposure to the breadth of high-level work that is pushing the boundaries of biology around the globe today. It assured me that, even coming from a small country like New Zealand, I was capable of being involved in this field. It helped to wash away uncertainty, solidifying my plan to go to university and study either biomedical science or biomedical engineering.

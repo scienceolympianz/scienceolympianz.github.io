@@ -3,7 +3,6 @@ layout: alumni
 title: Isla Swanney
 image: /assets/posts/isla.jpg
 subject: Chemistry
-featured: false
 ---
 
 I went to school in Nelson and attended the NZ chemistry Olympiad camps in 2022 and 2023. I was fortunate to represent New Zealand in Switzerland (2023) where I achieved a bronze medal. Through attending both the national and international Olympiads I gained lots of great experience in both theoretical and practical chemistry.

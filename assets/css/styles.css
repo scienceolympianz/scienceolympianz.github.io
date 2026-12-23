@@ -145,3 +145,29 @@ img.alumni-img {
 .clear {
   clear: both;
 }
+
+.alumni-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* Bootstrap's clearfix would otherwise count as a grid item */
+.alumni-grid::before,
+.alumni-grid::after {
+  display: none;
+}
+
+.alumni-grid>div {
+  display: flex;
+  width: 100%;
+}
+
+.alumni-grid .thumbnail {
+  width: 100%;
+}
+
+@media (min-width: 992px) {
+  .alumni-grid>div {
+    width: 33.33333333%;
+  }
+}

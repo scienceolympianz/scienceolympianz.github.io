@@ -1,5 +1,8 @@
 # Pages CMS (https://pagescms.org) - lets editors manage alumni stories.
 # Anything not listed here can't be edited through the CMS.
+#
+# New stories go in the queue. On the 1st of each month,
+# .github/workflows/publish-alumni.yml publishes the first one by filename.
 media:
   input: assets/posts
   output: /assets/posts
@@ -8,16 +11,14 @@ media:
   rename: safe
 
 content:
-  - name: alumni
-    label: Alumni stories
+  - name: queue
+    label: Alumni queue (one published each month)
     type: collection
-    path: _posts
+    path: _queue
     filename: "{year}-{month}-{day}-{primary}.md"
-    operations:
-      rename: false # renaming would change the story's URL
     view:
       primary: title
-      fields: [title, subject, featured]
+      fields: [title, subject]
       sort: [title, subject]
     fields:
       - name: title
@@ -35,16 +36,44 @@ content:
         type: image
         required: true
         description: JPG, PNG or WebP, up to 5MB.
-      - name: featured
-        label: Feature at the top of the Alumni page
-        type: boolean
-        default: false
-        description: If several stories are featured, the newest one goes at the top.
       - name: body
         label: Story
         type: rich-text
         required: true
-        description: The first paragraph is used as the preview on the Alumni page.
+        description: The start of the first paragraph is used as the preview on the Alumni page.
+
+  - name: published
+    label: Published alumni stories
+    type: collection
+    path: _posts
+    operations:
+      create: false # new stories go through the queue
+      rename: false # renaming would change the story's URL
+    view:
+      primary: title
+      fields: [title, subject]
+      sort: [title, subject]
+    fields:
+      - name: title
+        label: Name
+        type: string
+        required: true
+      - name: subject
+        label: Subject
+        type: select
+        required: true
+        options:
+          values: [Biology, Chemistry, Geography, Informatics, Mathematics, Physics]
+      - name: image
+        label: Photo
+        type: image
+        required: true
+        description: JPG, PNG or WebP, up to 5MB.
+      - name: body
+        label: Story
+        type: rich-text
+        required: true
+        description: The start of the first paragraph is used as the preview on the Alumni page.
 
 settings:
   config: false
