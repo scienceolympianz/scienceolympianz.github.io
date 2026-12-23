@@ -10,7 +10,6 @@ exclude:
     "vendor/cache/",
     "vendor/gems/",
     "vendor/ruby/",
-    "preview",
   ]
 
 # Stories are dated in NZ time but GitHub builds in UTC, so without this a story
