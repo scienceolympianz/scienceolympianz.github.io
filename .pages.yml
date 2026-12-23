@@ -1,0 +1,52 @@
+# Pages CMS (https://pagescms.org) - lets editors manage alumni stories.
+# Anything not listed here can't be edited through the CMS.
+media:
+  input: assets/posts
+  output: /assets/posts
+  extensions: [jpg, jpeg, png, webp]
+  maxsize: 5MB
+  rename: safe
+
+content:
+  - name: alumni
+    label: Alumni stories
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    operations:
+      rename: false # renaming would change the story's URL
+    view:
+      primary: title
+      fields: [title, subject, featured]
+      sort: [title, subject]
+    fields:
+      - name: title
+        label: Name
+        type: string
+        required: true
+      - name: subject
+        label: Subject
+        type: select
+        required: true
+        options:
+          values: [Biology, Chemistry, Geography, Informatics, Mathematics, Physics]
+      - name: image
+        label: Photo
+        type: image
+        required: true
+        description: JPG, PNG or WebP, up to 5MB.
+      - name: featured
+        label: Feature at the top of the Alumni page
+        type: boolean
+        default: false
+        description: If several stories are featured, the newest one goes at the top.
+      - name: body
+        label: Story
+        type: rich-text
+        required: true
+        description: The first paragraph is used as the preview on the Alumni page.
+
+settings:
+  config: false
+  content:
+    merge: true # keep front matter that has no field above

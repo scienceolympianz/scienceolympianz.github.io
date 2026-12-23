@@ -12,3 +12,14 @@ exclude:
     "vendor/ruby/",
     "preview",
   ]
+
+# Stories are dated in NZ time but GitHub builds in UTC, so without this a story
+# added in the morning counts as "future" and isn't published.
+future: true
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "alumni"
