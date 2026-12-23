@@ -8,7 +8,7 @@ title: "Alumni"
   </div>
 </div>
 
-{% assign featured = site.posts | where: 'featured', true | first %}
+{% assign featured = site.posts | first %}
 
 {% if featured %}
   <h3>{{ featured.title }} <small>{{ featured.subject }}</small></h3>

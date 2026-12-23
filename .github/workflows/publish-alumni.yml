@@ -1,0 +1,49 @@
+name: Publish next alumni story
+
+on:
+  schedule:
+    - cron: "23 0 1 * *" # around midday on the 1st, NZ time
+  workflow_dispatch: # "Run workflow" button, to publish the next one early
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: publish-alumni
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Move the next story from _queue to _posts
+        id: move
+        run: |
+          next=$(find _queue -maxdepth 1 -name '*.md' 2>/dev/null | LC_ALL=C sort | head -n 1)
+          if [ -z "$next" ]; then
+            echo "::warning::The alumni queue is empty, so nothing was published."
+            exit 0
+          fi
+
+          # Drop the leading order number or date: 01-jane-doe -> jane-doe
+          slug=$(basename "$next" .md | sed -E 's/^[0-9-]+//')
+          post="_posts/$(TZ=Pacific/Auckland date +%F)-$slug.md"
+          git mv "$next" "$post"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish alumni story: $slug"
+          git push
+          echo "published=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with GITHUB_TOKEN don't trigger a Pages build by themselves
+      - name: Rebuild the site
+        if: steps.move.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

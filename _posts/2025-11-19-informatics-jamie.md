@@ -3,7 +3,6 @@ layout: alumni
 title: Jamie McCloskey
 image: /assets/posts/jamie.jpeg
 subject: Informatics
-featured: false
 ---
 
 I first participated in the IOI in 2008 in Egypt. I returned as a contestant for the three following years, winning three bronze medals. After my time as a contestant was over, I continued supporting the NZ team by tutoring the students, and returned as the deputy leader of the team in Italy in 2012.
